@@ -50,6 +50,7 @@ export default function HeroPlayerPage() {
   const [inView, setInView] = useState(false);
   const [soundOn, setSoundOn] = useState(false);
   const [paused, setPaused] = useState(false);
+  const [videoReady, setVideoReady] = useState(false);
 
   const syncPlayback = useCallback(async () => {
     const video = videoRef.current;
@@ -120,14 +121,21 @@ export default function HeroPlayerPage() {
   return (
     <main className="player-page">
       <section ref={sectionRef} className="player-frame" aria-label="Victoria Adma Tender Care video showcase">
+        <div className="player-backdrop" aria-hidden="true">
+          <div className="backdrop-glow" />
+          <img src={logoSrc} alt="" />
+          <span>VICTORIA ADMA</span>
+        </div>
         <video
           key={clips[activeIndex].src}
           ref={videoRef}
-          className="player-video"
+          className={videoReady ? "player-video is-ready" : "player-video"}
           autoPlay
           muted={!soundOn}
           playsInline
-          preload="metadata"
+          preload="auto"
+          onLoadStart={() => setVideoReady(false)}
+          onCanPlay={() => setVideoReady(true)}
           onEnded={nextClip}
           onError={nextClip}
           aria-label={clips[activeIndex].title}
@@ -163,8 +171,15 @@ export default function HeroPlayerPage() {
       <style jsx>{`
         :global(html), :global(body) { margin: 0; background: #111; }
         .player-page { width: 100%; min-height: 100svh; background: #111; color: #fff; font-family: Arial, Helvetica, sans-serif; }
-        .player-frame { position: relative; width: 100%; height: 100svh; min-height: 420px; overflow: hidden; background: #202522; isolation: isolate; }
-        .player-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: #202522; }
+        .player-frame { position: relative; width: 100%; height: 100svh; min-height: 420px; overflow: hidden; background: #10241e; isolation: isolate; }
+        .player-backdrop { position: absolute; inset: 0; z-index: 0; display: grid; place-items: center; overflow: hidden; background: radial-gradient(ellipse at 50% 42%, rgba(177,146,91,.22) 0%, transparent 42%), linear-gradient(135deg, #0b1c17 0%, #18372d 48%, #0b1915 100%); }
+        .player-backdrop::before, .player-backdrop::after { content: ""; position: absolute; width: 62vw; height: 62vw; max-width: 760px; max-height: 760px; border: 1px solid rgba(226,203,157,.16); border-radius: 50%; }
+        .player-backdrop::after { width: 82vw; height: 82vw; max-width: 980px; max-height: 980px; border-color: rgba(226,203,157,.08); }
+        .backdrop-glow { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(4,14,10,.18), rgba(4,14,10,.42)); }
+        .player-backdrop img { width: clamp(150px, 24vw, 290px); max-height: 220px; object-fit: contain; opacity: .13; filter: grayscale(1) brightness(1.7); }
+        .player-backdrop span { position: absolute; bottom: 25%; color: rgba(235,220,190,.18); font-family: Georgia, serif; font-size: clamp(17px, 3vw, 32px); letter-spacing: .3em; }
+        .player-video { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; object-fit: cover; background: transparent; opacity: 0; transition: opacity .55s ease; }
+        .player-video.is-ready { opacity: 1; }
         .player-vignette { position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(180deg, rgba(8,20,17,.38) 0%, transparent 34%, rgba(8,20,17,.76) 100%), linear-gradient(90deg, rgba(8,20,17,.25), transparent 75%); }
         .player-brand { position: absolute; z-index: 2; top: clamp(18px, 4vw, 42px); left: clamp(18px, 5vw, 56px); display: flex; align-items: center; gap: 11px; color: #fff; font-size: 11px; letter-spacing: .16em; font-weight: 700; }
         .brand-logo { display: block; width: 54px; height: 49px; object-fit: contain; border-radius: 6px; background: #fff; padding: 3px; box-sizing: border-box; }
