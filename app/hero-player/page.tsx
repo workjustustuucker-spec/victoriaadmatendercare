@@ -40,6 +40,9 @@ const clips = [
   },
 ];
 
+const logoSrc =
+  "https://www.dropbox.com/scl/fi/lo9nib2aepxgo9rowazcz/IMG_3077.jpeg?rlkey=sguvwx09f8mo0qovetqu88wz2&raw=1";
+
 export default function HeroPlayerPage() {
   const sectionRef = useRef<HTMLElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -133,7 +136,7 @@ export default function HeroPlayerPage() {
         </video>
         <div className="player-vignette" />
         <div className="player-brand">
-          <span className="brand-mark">✳</span>
+          <img className="brand-logo" src={logoSrc} alt="Victoria Adma Tender Care LLC official logo" />
           <span>VICTORIA ADMA <b>TENDER CARE LLC</b></span>
         </div>
         <div className="player-bottom">
@@ -164,8 +167,8 @@ export default function HeroPlayerPage() {
         .player-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: #202522; }
         .player-vignette { position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(180deg, rgba(8,20,17,.38) 0%, transparent 34%, rgba(8,20,17,.76) 100%), linear-gradient(90deg, rgba(8,20,17,.25), transparent 75%); }
         .player-brand { position: absolute; z-index: 2; top: clamp(18px, 4vw, 42px); left: clamp(18px, 5vw, 56px); display: flex; align-items: center; gap: 11px; color: #fff; font-size: 11px; letter-spacing: .16em; font-weight: 700; }
+        .brand-logo { display: block; width: 54px; height: 49px; object-fit: contain; border-radius: 6px; background: #fff; padding: 3px; box-sizing: border-box; }
         .player-brand b { display: block; margin-top: 4px; font-size: 9px; letter-spacing: .22em; font-weight: 500; }
-        .brand-mark { color: #d7c6a1; font-size: 29px; line-height: 1; }
         .player-bottom { position: absolute; z-index: 2; left: clamp(18px, 5vw, 56px); right: clamp(18px, 5vw, 56px); bottom: clamp(40px, 8vh, 78px); display: flex; align-items: end; justify-content: space-between; gap: 24px; }
         .player-copy { max-width: 690px; }
         .player-kicker { color: #e4d6b9; font-size: 10px; font-weight: 700; letter-spacing: .18em; }
@@ -185,6 +188,7 @@ export default function HeroPlayerPage() {
           .player-progress { bottom: 15px; }
           .player-brand { font-size: 9px; }
           .player-brand b { font-size: 8px; }
+          .brand-logo { width: 46px; height: 42px; }
         }
       `}</style>
     </main>
